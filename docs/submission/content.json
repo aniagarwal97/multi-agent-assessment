@@ -1,0 +1,564 @@
+{
+  "title": "Lead an AI service pilot",
+  "date": "2026-11-30",
+  "pages": [
+    {
+      "section": "01 / RECOMMENDATION",
+      "title": "Customer service\nAI pilot",
+      "subtitle": "AI Software Engineer Manager | Jenosize candidate assignment",
+      "blocks": [
+        {
+          "type": "lead",
+          "text": "Run a four-week, human-reviewed drafting pilot for 10 agents at fictional retailer Mali Home. Start with general delivery and returns policies. Expand only when faster service, acceptable quality, and sustainable operations are demonstrated."
+        },
+        {
+          "type": "metrics"
+        },
+        {
+          "type": "heading",
+          "text": "Pilot scope"
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "English, single-topic questions about standard delivery windows/coverage or the general return window/process. Client service lead approves each versioned knowledge-base article.",
+            "An agent receives a source-backed draft and reviews and sends it. Missing, ambiguous, or unapproved evidence routes to normal manual handling.",
+            "Exclude auto-send, refunds, order-specific tracking, account access, policy exceptions, sensitive data, and additional languages/categories."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Delivery sequence"
+        },
+        {
+          "type": "table",
+          "widths": [
+            0.13,
+            0.87
+          ],
+          "rows": [
+            [
+              "Week",
+              "Outcome"
+            ],
+            [
+              "1",
+              "Discovery, comparable baseline/shadow operation, policy approval, evaluation and readiness."
+            ],
+            [
+              "2",
+              "Bounded assistance if ready; deputy coverage during senior absence; retain human review."
+            ],
+            [
+              "3",
+              "Stabilize quality and integration; compare service outcomes and costs."
+            ],
+            [
+              "4",
+              "Close enrollment, hand over, publish provisional outcomes. Final decision follows mature reopening data."
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "text": "What exists: a local Python mock, fictional fixtures, and two passing automated checks. What remains proposed: client agreement, production integration, real-model evaluation, privacy/review enforcement, and live pilot results."
+        },
+        {
+          "type": "paragraph",
+          "text": "Baseline supplied in the brief: 1,200 requests/week, eight business hours to first reply and 15% of replies reopened. Confirm existing review/reporting facilities, four IC engineers plus a manager, and Product/QA each at 0.5 FTE. Domain, targets, allocations and costs below are candidate assumptions."
+        }
+      ],
+      "sources": "Basis: assignment pp1-2; docs/planning/PILOT_PLAN.md; docs/planning/OPERATIONS_PLAN.md"
+    },
+    {
+      "section": "02 / DISCOVERY & MEASUREMENT",
+      "title": "Discovery & measurement",
+      "subtitle": "Two primary criteria, with comparable baselines and visible uncertainty",
+      "blocks": [
+        {
+          "type": "table",
+          "widths": [
+            0.17,
+            0.83
+          ],
+          "rows": [
+            [
+              "When / owner",
+              "Validate and decide"
+            ],
+            [
+              "Day 1\nProduct + lead",
+              "Confirm eligible categories, channel/language mix, actual traffic, delays, and definitions behind the 8-hour and 15% baselines."
+            ],
+            [
+              "Day 1\nLead + QA",
+              "Approve two current policy articles and a backup approver. Agree privacy, human review, manual fallback and incident boundaries."
+            ],
+            [
+              "Day 2\nProduct + QA",
+              "Obtain four weeks of eligible-ticket baseline data. Match comparison agents on category, shift, priority, channel and language; define routing and clocks."
+            ],
+            [
+              "Day 2\nManager + lead",
+              "Confirm team capacity, deputy access, operating-budget inclusions, targets and launch blockers. Without approved evidence or a measurement/review plan, stay manual."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Response time"
+        },
+        {
+          "type": "paragraph",
+          "text": "Proposed pass: pilot median <=75% of its eligible-cohort baseline AND relative improvement at least 15 percentage points greater than the matched comparison cohort. Eight hours would imply a six-hour target only if the eligible baseline confirms eight. Example: pilot 8 to 6 hours improves 25%; comparison 8 to 7.6 improves 5%; advantage is 20 points."
+        },
+        {
+          "type": "heading",
+          "text": "Reopened conversations"
+        },
+        {
+          "type": "paragraph",
+          "text": "Measure resolved eligible ticket conversations reopened for the same issue within seven calendar days of resolution, counting each ticket once. Proposed pass: rate <= remeasured pilot baseline +2 percentage points AND <= concurrent comparison rate +2 points. A confirmed 15% baseline gives a 17% cap. The brief says reopened replies, so remeasure under this ticket-level definition. This tolerance is not statistical proof of equivalence."
+        },
+        {
+          "type": "heading",
+          "text": "Measurement rules"
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Include all eligible assigned tickets, including manual fallback and discarded drafts. Prefer randomized routing within matched strata; otherwise disclose observational selection and category-mix differences.",
+            "Proposed clock: Mon-Fri 09:00-18:00 Asia/Bangkok, excluding agreed holidays. First reply must be substantive and human-sent; report outstanding response ages. If historical data is unavailable, use week 1 for baseline/shadow collection.",
+            "Proposed floor: 200 response observations AND 200 mature resolved tickets per cohort. This is a pragmatic floor, not a power calculation. Report counts, uncertainty and missingness; defer expansion if evidence is inconclusive.",
+            "Each resolved ticket needs seven days of follow-up. Week-4 outcomes are provisional; earliest final review is a week later. Late resolutions may delay it. An unresolved-share increase >5 points versus baseline or comparison holds expansion."
+          ]
+        }
+      ],
+      "sources": "Details and formulas: docs/planning/PILOT_PLAN.md | Targets require day-two client agreement"
+    },
+    {
+      "section": "03 / INVESTMENT & DECISION",
+      "title": "Effort, cost & decisions",
+      "subtitle": "Separate delivery effort from the recurring operating envelope",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Four-week allocation: 476 engineering hours +64 Product +64 QA =604 contributor hours. Add 14 contributor follow-up hours and 26 manager hours (including follow-up): 644 delivery-team hours. These are pilot estimates, separate from the six-hour assignment timebox. Client time is additional. Confirm labor and existing service-desk licenses are outside the operating budget."
+        },
+        {
+          "type": "table",
+          "widths": [
+            0.72,
+            0.28
+          ],
+          "rows": [
+            [
+              "Illustrative operational allowance",
+              "THB"
+            ],
+            [
+              "Model: 1,000 tickets x max 2 attempts x 0.80",
+              "1,600"
+            ],
+            [
+              "Hosting / storage and monitoring / access overhead",
+              "3,000 / 1,500 / 500"
+            ],
+            [
+              "Contingency incl. unquoted tax/FX/fee variance",
+              "3,400"
+            ],
+            [
+              "Follow-up storage, reporting and closeout reserve",
+              "1,000"
+            ],
+            [
+              "Total / remaining against THB 25,000",
+              "11,000 / 14,000"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "All rates are invented planning allowances, not vendor quotes. The 1,000-ticket input is a sensitivity assumption, not inferred from 10/35 agents. Replace it using discovery and price the actual provider, tokens, fees and retention before launch. Proposed request bounds: 1,500 input/300 output tokens; retries count toward the two-attempt limit. Local mock: no paid API usage or hosted service."
+        },
+        {
+          "type": "paragraph",
+          "text": "Sensitivity: 2,000 tickets -> THB 12,600; 4,800 (whole-team four-week volume stress case) -> THB 17,080. Doubling the attempt allowance and using 4,800 tickets gives THB 24,760, only THB 240 headroom: replan before launch. Follow-up remains inside the original ceiling, even across billing months; confirm prorating/minimum charges."
+        },
+        {
+          "type": "heading",
+          "text": "Expand, hold or stop"
+        },
+        {
+          "type": "table",
+          "widths": [
+            0.15,
+            0.85
+          ],
+          "rows": [
+            [
+              "Decision",
+              "Evidence and action"
+            ],
+            [
+              "Expand",
+              "Both primary criteria pass on sufficient mature/comparable data; quality and support acceptable; quoted forecast fits budget. Approve one bounded additional cohort; retain human review."
+            ],
+            [
+              "Hold",
+              "Immature, insufficient, missing or incomparable data, material unresolved cases, or uncertain results. Keep manual service; separately approve any extension."
+            ],
+            [
+              "Stop",
+              "Conclusive final miss on either primary criterion or unsustainable cost/capacity. End assisted operation and retain lessons."
+            ],
+            [
+              "Pause now",
+              "Review bypass, material exposure/unsupported claim, active unapproved/conflicting policy, or spend boundary. Disable drafting, verify manual fallback, investigate."
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "text": "Budget owner: Product; daily reconciliation: E3. Warn at projected THB 20,000. Block paid requests before accrued + committed + maximum in-flight/next-call exposure consumes the THB 25,000 ceiling less required closeout reserve. No automatic extra month or scope expansion."
+        }
+      ],
+      "sources": "docs/planning/OPERATIONS_PLAN.md; docs/planning/estimates.json | Recalculate: make check-estimates"
+    },
+    {
+      "section": "04 / TECHNICAL SLICE",
+      "title": "Technical approach",
+      "subtitle": "Risk: a plausible reply could be produced without approved supporting evidence",
+      "blocks": [
+        {
+          "type": "flow"
+        },
+        {
+          "type": "paragraph",
+          "text": "Implemented in src/pilot/workflow.py and src/pilot/__main__.py. The mock matches the entire normalized question against a small explicit allowlist. It ignores case, repeated spaces and trailing sentence punctuation. It performs no semantic retrieval, model call or sending action. Draft text is the approved policy text plus a fixed introduction."
+        },
+        {
+          "type": "table",
+          "widths": [
+            0.28,
+            0.72
+          ],
+          "rows": [
+            [
+              "Fictional input",
+              "Observed CLI outcome"
+            ],
+            [
+              "Delivery window",
+              "draft_for_review; KB-DELIVERY-001 v1; evidence excerpt; review_required=true. Policy: 3-5 business days within fictional Mali City, not guaranteed arrival."
+            ],
+            [
+              "Start a return",
+              "draft_for_review; KB-RETURNS-001 v1; unused items within 14 calendar days; contact support; individual refund decisions require manual review."
+            ],
+            [
+              "Track/refund an order",
+              "manual_handling; no_supported_evidence; suggested_reply=null; source=null; review_required=true."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Boundary and limitations"
+        },
+        {
+          "type": "paragraph",
+          "text": "The branch contract is runnable: a unique approved match yields a source-backed draft; unknown, ambiguous, unapproved or out-of-scope evidence routes manually. Invalid input/configuration exits 2 without a draft. Approval flags and declared language are trusted fictional configuration, not authenticated controls."
+        },
+        {
+          "type": "callout",
+          "text": "This validates evidence plumbing for fixed examples. It does not establish production retrieval quality, generative factuality, language detection or adversarial robustness. A production integration must enforce review before send; the local boolean only states the contract. This CLI cannot send anything."
+        }
+      ],
+      "sources": "Run: make setup; make demo | README.md; docs/evidence/PHASE_2_EVIDENCE.md"
+    },
+    {
+      "section": "05 / VALIDATION & READINESS",
+      "title": "Validation & operations",
+      "subtitle": "Actual mock evidence, followed by proposed production controls",
+      "blocks": [
+        {
+          "type": "table",
+          "widths": [
+            0.25,
+            0.59,
+            0.16
+          ],
+          "rows": [
+            [
+              "Automated check",
+              "CLI-level assertions",
+              "Result"
+            ],
+            [
+              "Supported evidence",
+              "Delivery and returns: expected complete reply, source ID/version/excerpt, ticket identity, review_required=true.",
+              "PASS\n2 cases"
+            ],
+            [
+              "Manual fallback",
+              "Missing, unapproved, conflicting, unsupported category/language, mixed question, order/refund and appended instruction: manual reason, no reply/source.",
+              "PASS\n8 cases"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Assistant ran make test using Python 3.14.0: 2 unittest methods, 10 scenario subtests, exit 0. Fixtures go through the real JSON CLI in subprocesses. The appended-instruction case falls outside the allowlist; it is not proof of general prompt-injection resistance. Phase 2 also observed expected exit-2 errors for missing files and invalid ticket schema."
+        },
+        {
+          "type": "heading",
+          "text": "Logging and privacy"
+        },
+        {
+          "type": "paragraph",
+          "text": "Current: JSON to stdout, errors to stderr, no persistent logs/network. Fictional data only. Future pilot: log pseudonymous ticket reference, cohort/category, timestamps, route/reason, source/model/config versions, latency, attempts and cost; keep raw prompts, drafts, personal data and secrets out of logs. Keep content QA in the controlled ticket system."
+        },
+        {
+          "type": "paragraph",
+          "text": "Client privacy owner agrees data destinations, access and retention. Minimize/redact model input; exclude sensitive/account-specific requests. Use restricted credentials with no send/refund/order-write rights. Enforce authenticated KB approval and explicit human review in the service desk. Proposed telemetry deletion: 30 days after final review; E3 executes, QA verifies; ticket-system retention remains separate."
+        },
+        {
+          "type": "heading",
+          "text": "Rollback and recovery"
+        },
+        {
+          "type": "paragraph",
+          "text": "E2 owns disable, E3 backs up. On pause, stop drafting/calls, drain queued work and invalidate stale suggestions; keep normal manual service. E3 verifies supported and unsupported synthetic tickets both route manually. Manager informs service lead within the service hour. Proposed manual-recovery target: 15 minutes after acknowledged trigger during staffed hours, subject to rehearsal."
+        },
+        {
+          "type": "paragraph",
+          "text": "Pin previous approved app/config/KB artifacts; address affected sent replies with the service lead. Restart only after root-cause fix, targeted regression/recovery checks, QA review and service-lead agreement. No feature flag/queue exists in the local mock: stop invoking it and handle manually. Already-sent messages cannot be rolled back."
+        },
+        {
+          "type": "callout",
+          "text": "Coding-agent disclosure: assistant wrote the CLI, fixtures, tests, plans and PDF build. Assistant ran the recorded checks, reproduced setup/tests in a clean copy, and reviewed all page renders. Candidate personal execution/review remains pending and is not claimed. Production controls and live outcomes remain proposals."
+        }
+      ],
+      "sources": "tests/test_workflow.py; docs/evidence/PHASE_3_EVIDENCE.md; docs/planning/OPERATIONS_PLAN.md"
+    },
+    {
+      "section": "06 / ENGINEERING MANAGEMENT",
+      "title": "Team & delivery",
+      "subtitle": "Hours include review, coaching, meetings, support and handover",
+      "blocks": [
+        {
+          "type": "table",
+          "widths": [
+            0.24,
+            0.08,
+            0.08,
+            0.08,
+            0.08,
+            0.16,
+            0.14,
+            0.14
+          ],
+          "rows": [
+            [
+              "Contributor",
+              "W1",
+              "W2",
+              "W3",
+              "W4",
+              "Planned",
+              "Avail.",
+              "Reserve"
+            ],
+            [
+              "E1 senior",
+              "32",
+              "12",
+              "32",
+              "32",
+              "108",
+              "136",
+              "28"
+            ],
+            [
+              "E2 integration",
+              "32",
+              "32",
+              "32",
+              "32",
+              "128",
+              "160",
+              "32"
+            ],
+            [
+              "E3 eval/ops",
+              "32",
+              "32",
+              "32",
+              "32",
+              "128",
+              "160",
+              "32"
+            ],
+            [
+              "E4 junior",
+              "28",
+              "28",
+              "28",
+              "28",
+              "112",
+              "160",
+              "48"
+            ],
+            [
+              "Product",
+              "16",
+              "16",
+              "16",
+              "16",
+              "64",
+              "80",
+              "16"
+            ],
+            [
+              "QA",
+              "16",
+              "16",
+              "16",
+              "16",
+              "64",
+              "80",
+              "16"
+            ],
+            [
+              "Total",
+              "156",
+              "136",
+              "156",
+              "156",
+              "604",
+              "776",
+              "172"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Assume four ICs plus manager, 40h/week each; Product and QA each 20h/week. Senior loses 24h in week 2: 12 planned of 16 available, not overtime. Engineering totals 476 planned of 616 available hours. Reserve is uncommitted capacity, not extra promised output. Manager adds 6h/week; follow-up adds 4h E2, 6h Product, 4h QA and 2h manager."
+        },
+        {
+          "type": "table",
+          "widths": [
+            0.1,
+            0.9
+          ],
+          "rows": [
+            [
+              "Week",
+              "Owners and acceptance focus"
+            ],
+            [
+              "1",
+              "E1 architecture/handoff; E2 review-only adapter/fallback; E3 eval/telemetry; E4 fixtures/docs. Product agrees baselines/policies; QA checks readiness and disable rehearsal."
+            ],
+            [
+              "2",
+              "E2 acting lead, E3 backup/quality-cost monitoring, E4 reviewed reporting. E1 12h without absence dependencies. Product/manager handle auto-send change; QA samples 20 drafts plus all reported errors."
+            ],
+            [
+              "3",
+              "E1 reviews quality gaps; E2 fixes integration; E3 compares outcomes/costs; E4 maintains evidence. Product checks cohort balance; QA checks fixes and samples."
+            ],
+            [
+              "4",
+              "E1 handover; E2 closes enrollment; E3 provisional results/costs; E4 reproduction notes. Product/QA check maturity, unresolved cases and final-review timing."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Coaching and absence coverage"
+        },
+        {
+          "type": "paragraph",
+          "text": "E4 owns fixtures/reporting with buddy review and a weekly walkthrough of both outcomes. Pair 2h/week on each person's allocation: E1 in W1, E2 in W2, E3 in W3-4. Manager gives specific feedback. Junior never owns releases/incidents alone. Client lead reserves 2h/week; ten agents each need 1h onboarding, then review during normal handling."
+        },
+        {
+          "type": "paragraph",
+          "text": "Before absence, E1 hands E2 known issues, versions, access and decisions; E2 rehearses fallback with E3. Architecture backup: E2; integration/disable backup: E3; telemetry backup: E2; fixtures backup: E3. Product backup: manager; QA validation backup: E3 without replacing independent QA sign-off. Client appoints policy-approval deputy. Defer architecture changes; do not rely on contacting E1."
+        }
+      ],
+      "sources": "Full weekly matrix and coaching plan: docs/planning/OPERATIONS_PLAN.md | make check-estimates"
+    },
+    {
+      "section": "07 / CLIENT COMMUNICATION",
+      "title": "Client update",
+      "subtitle": "Week-two auto-send response | Fictional draft, not sent",
+      "blocks": [
+        {
+          "type": "callout",
+          "text": "Assumes readiness passed and assisted drafting started; no actual week-two results are claimed. The senior is absent for three days. This is a proposed client communication, not a report of real events."
+        },
+        {
+          "type": "heading",
+          "text": "Subject: Pilot scope and your auto-send request"
+        },
+        {
+          "type": "client_update"
+        },
+        {
+          "type": "heading",
+          "text": "Decision rationale"
+        },
+        {
+          "type": "paragraph",
+          "text": "Preserve the agreed control and comparable measurement while acknowledging the client's speed goal. Provide deputy coverage and a concrete evidence-review point. Any later auto-send experiment needs its own acceptable error level, evaluation, access controls, owner, budget and explicit scope decision. Success with reviewed drafts is not authorization to remove review."
+        }
+      ],
+      "sources": "Full draft: docs/planning/CLIENT_UPDATE.md | Decision boundary: docs/planning/PILOT_PLAN.md"
+    },
+    {
+      "section": "08 / HANDOVER & REUSE",
+      "title": "Release & handover",
+      "subtitle": "Reusable checklist | Unexecuted template for another team",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Copy docs/planning/RELEASE_CHECKLIST.md into the receiving project. Replace the fictional scope, limits and roles; assign real owner/backup and attach dated evidence before checking an item. Record release/artifact hash, app/model/config/KB versions, decision owner, support window, cost forecast, metrics, previous approved artifact and disable procedure. Do not inherit fictional approvals."
+        },
+        {
+          "type": "checklist",
+          "items": [
+            "Before launch: agree scope, exclusions, baseline definitions, comparison cohorts and two success criteria; name client and policy approvers.",
+            "Verify source/fallback checks and a separate representative production-model evaluation; record limitations and known failures.",
+            "Enforce review at send; verify no draft-service action permissions; approve privacy, destination, access, secrets and retention.",
+            "Validate minimal telemetry, priced budget/concurrency limits and a witnessed manual-fallback rehearsal; train agents and rehearse backup coverage.",
+            "Record technical recommendation, independent QA evidence and service-lead go/no-go; launch only during staffed support hours.",
+            "During pilot: inspect safety, fallback/errors, missing data and cost daily; sample quality, compare metrics weekly, and record scope changes.",
+            "On pause: disable drafting/queued suggestions, verify manual service and notify owner; restart only after correction, recheck and service-lead agreement.",
+            "Close enrollment; mature seven-day outcomes after resolution; disclose unresolved cases; record expand/hold/stop decision and price any extension.",
+            "Hand over approved versions, run/test commands, defects, cost report and support owners; reconcile bills, remove temporary access and verify deletion when due."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Reproduce the submitted slice"
+        },
+        {
+          "type": "code",
+          "text": "make setup\nmake demo\nmake test\nmake setup-pdf\nmake verify\nmake package"
+        },
+        {
+          "type": "paragraph",
+          "text": "CLI/tests: Python 3.10+ and Make, no third-party packages or API keys. Optional PDF authoring installs pinned ReportLab/pypdf dependencies. README.md documents inputs, outputs and commands. Full plans and assistant-run evidence live under docs/."
+        },
+        {
+          "type": "callout",
+          "text": "Delivery status: eight-page PDF + runnable local slice, with assistant-run clean-copy checks and packaged-file integrity evidence in docs/evidence/PHASE_6_EVIDENCE.md. Candidate personal verification remains pending. The six-hour schedule is a work budget; focused elapsed time was not independently tracked. All scenario data and policies are fictional."
+        }
+      ],
+      "sources": "Reusable artifact: docs/planning/RELEASE_CHECKLIST.md | Tracking: docs/planning/PROJECT_RECORD.md; README.md"
+    }
+  ]
+}

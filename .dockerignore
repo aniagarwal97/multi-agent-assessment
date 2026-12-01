@@ -1,0 +1,15 @@
+# Send only the CLI, its fictional fixtures, and its tests to the builder.
+**
+!Dockerfile
+!.dockerignore
+!src/
+!src/pilot/
+!src/pilot/*.py
+!examples/
+!examples/knowledge_base.json
+!examples/tickets/
+!examples/tickets/*.json
+!tests/
+!tests/*.py
+**/__pycache__/
+**/*.py[cod]

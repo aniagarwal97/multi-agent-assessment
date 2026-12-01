@@ -1,0 +1,32 @@
+{
+  "fictional": true,
+  "organization": "Mali Home (fictional)",
+  "articles": [
+    {
+      "id": "KB-DELIVERY-001",
+      "version": "1",
+      "intent": "delivery_policy",
+      "approved": true,
+      "approved_by": "Fictional customer-service lead",
+      "text": "Standard delivery takes 3-5 business days within the Mali Home service region, Mali City. This is an estimated window, not a guaranteed arrival date.",
+      "supported_questions": [
+        "What is your standard delivery window?",
+        "How long does standard delivery take?",
+        "What areas does standard delivery cover?"
+      ]
+    },
+    {
+      "id": "KB-RETURNS-001",
+      "version": "1",
+      "intent": "returns_policy",
+      "approved": true,
+      "approved_by": "Fictional customer-service lead",
+      "text": "Unused items can be returned within 14 calendar days of delivery. Contact Mali Home support to start the return process. Individual refund decisions require manual review.",
+      "supported_questions": [
+        "What is your standard return policy?",
+        "How do I start a return?",
+        "What is the return window for unused items?"
+      ]
+    }
+  ]
+}

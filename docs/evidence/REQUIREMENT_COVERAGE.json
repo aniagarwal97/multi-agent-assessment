@@ -1,0 +1,21 @@
+{
+  "description": "Final artifact mapping; paths and page references are automatically checked, semantic coverage reviewed by the assistant",
+  "requirements": {
+    "R01": {"pages": [2], "files": ["docs/planning/PILOT_PLAN.md"]},
+    "R02": {"pages": [1], "files": ["docs/planning/PILOT_PLAN.md"]},
+    "R03": {"pages": [2], "files": ["docs/planning/PILOT_PLAN.md"]},
+    "R04": {"pages": [3, 6], "files": ["docs/planning/OPERATIONS_PLAN.md", "docs/planning/estimates.json", "scripts/check_estimates.py"]},
+    "R05": {"pages": [3], "files": ["docs/planning/PILOT_PLAN.md"]},
+    "R06": {"pages": [4], "files": ["scripts/build_pdf.py", "docs/submission/content.json"]},
+    "R07": {"pages": [4], "files": ["src/pilot/workflow.py", "src/pilot/__main__.py", "docs/evidence/PHASE_2_EVIDENCE.md"]},
+    "R08": {"pages": [5], "files": ["tests/test_workflow.py", "docs/evidence/PHASE_3_EVIDENCE.md"]},
+    "R09": {"pages": [5], "files": ["docs/planning/OPERATIONS_PLAN.md", "docs/planning/RELEASE_CHECKLIST.md"]},
+    "R10": {"pages": [5, 8], "files": ["README.md", "docs/evidence/PHASE_6_EVIDENCE.md"], "qualification": "Assistant implementation/checks disclosed; candidate personal verification not claimed"},
+    "R11": {"pages": [6], "files": ["docs/planning/OPERATIONS_PLAN.md"]},
+    "R12": {"pages": [6], "files": ["docs/planning/OPERATIONS_PLAN.md"]},
+    "R13": {"pages": [7], "files": ["docs/planning/CLIENT_UPDATE.md"]},
+    "R14": {"pages": [8], "files": ["docs/planning/RELEASE_CHECKLIST.md"]},
+    "R15": {"pages": [1, 2, 3, 4, 5, 6, 7, 8], "files": ["dist/pdf/jenosize-candidate-submission.pdf", "README.md", "Makefile", "scripts/delivery.py"]},
+    "R16": {"pages": [1, 8], "files": ["examples/knowledge_base.json", "examples/tickets/delivery.json", "examples/tickets/returns.json", "examples/tickets/unsupported.json", "docs/evidence/PHASE_6_EVIDENCE.md"]}
+  }
+}

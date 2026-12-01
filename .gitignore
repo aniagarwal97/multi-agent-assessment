@@ -1,0 +1,21 @@
+# Local environments and Python build/cache files
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Generated submission artifacts, previews and verification reports
+/build/
+/dist/
+
+# Local secrets and operating-system/editor files
+.env
+.env.*
+!.env.example
+.DS_Store
+.idea/
+.vscode/
