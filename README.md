@@ -44,19 +44,17 @@ without installation: `PYTHONPATH=src python3 -m pilot --ticket examples/tickets
 
 ```text
 .
-├── pyproject.toml             # Package metadata, CLI entry point, optional PDF deps
+├── pyproject.toml             # Package metadata and CLI entry point
 ├── Makefile                  # Development and delivery commands
 ├── Dockerfile
 ├── src/
 │   └── pilot/                # Application package
 ├── tests/                    # CLI-level behavior checks
 ├── examples/                 # Fictional KB and runnable ticket inputs
-├── scripts/                  # PDF, documentation and ZIP tooling
+├── scripts/                  # Documentation checks
 ├── docs/
-│   ├── RELEASE_CHECKLIST.md  # Reusable release/handover template
-│   └── submission/           # Editable PDF content and licensed font assets
-├── build/                    # Generated previews, reports and temporary work (ignored)
-└── dist/                     # Generated PDF, submission ZIP and checksums (ignored)
+│   └── RELEASE_CHECKLIST.md  # Reusable release/handover template
+└── dist/                     # Local email-ready PDF (ignored by Git)
 ```
 
 See the [documentation index](docs/README.md) and
@@ -75,8 +73,7 @@ Both targets first run `make docker-build`. The first build needs Docker Hub
 access for the pinned multi-platform Python 3.14 slim image. Only source, tests
 and fictional examples enter the image. Containers run as UID/GID 10001 with
 no network, a read-only root filesystem and a temporary `/tmp` for tests. They
-are removed after execution. No host mounts, ports, Compose, or PDF dependencies
-are used. The container uses `/app/src` on its Python import path, without an
+are removed after execution. No host mounts, ports, or Compose services are used. The container uses `/app/src` on its Python import path, without an
 application install or package downloads.
 
 To use Docker without Make:
@@ -115,49 +112,17 @@ There is no sending capability or review interface.
 `make test` runs two CLI-level unittest checks with ten scenario subtests.
 `make demo` prints all three examples; it does not assert correctness.
 
-## PDF and submission package
+## Submission
 
-Install optional authoring dependencies, build, and inspect the eight-page PDF:
+Share this repository for the runnable implementation and send the assignment
+PDF separately by email. The repository needs only the Python setup above or
+Docker; document-authoring tools are separate from the application.
 
-```sh
-make setup-pdf
-make pdf
-make render-pdf
-make package
-make check-package
-```
-
-`make setup-pdf` installs the `pdf` extra from `pyproject.toml` (ReportLab/pypdf).
-`make render-pdf` additionally needs Poppler's `pdftoppm` on PATH; install Poppler
-with your system package manager if absent. It writes PNGs to
-`build/pdf-preview/` for manual inspection. Page count/text checks do not replace
-visual review.
-
-Edit `docs/submission/content.json` for all eight pages, including the client
-update. Inter font assets and their SIL Open Font
-License are bundled under `docs/submission/assets/fonts/`. The theme follows
-Jenosize's midnight-blue/cyan visual direction. The date/source-reference
-footers are intentionally omitted; page numbers remain.
-
-Outputs:
-
-- `dist/pdf/jenosize-candidate-submission.pdf`: eight A4 pages.
-- `dist/jenosize-submission.zip`: code, examples, docs, editable submission source,
-  fonts and generated PDF, with an integrity manifest.
-- `dist/jenosize-submission.zip.sha256`: ZIP checksum.
-
-`make verify` runs tests, documentation-link checks, PDF structure/freshness
-and fixture-label checks. Run it after `make pdf` on a fresh
-clone. `make package` runs verification and checks each ZIP member against the
-workspace. After source changes, rebuild/review the PDF if affected and repackage.
-
-Overrides: `PDF_PYTHON=...`, `PDF_OUTPUT=...`, `PDFTOPPM=...`, `ZIP_OUTPUT=...`.
-Packaging always includes the canonical PDF under `dist/pdf/`. Environments,
-caches, previews, local secrets and the original assignment PDF are excluded.
+Run `make verify` to check the tests and documentation links.
 
 ## Git and documentation
 
-Commit source/configuration, examples, fonts and documentation. `.gitignore`
+Commit source/configuration, examples and documentation. `.gitignore`
 excludes `.venv/`, `build/`, `dist/`, Python caches, editor files and local secrets.
 Generated submission artifacts can be shared separately from the source checkout.
 Nothing has been pushed or published by these tools.
@@ -176,6 +141,9 @@ compliance, adversarial robustness, review enforcement, service improvement or
 operating cost. Production controls and management activities are proposed
 plans described in the submission PDF.
 
-The coding assistant implemented and verified the recorded work. Candidate
-personal execution/review has not been claimed. The six-hour schedule is a work
-budget; actual focused elapsed time was not independently tracked.
+The coding agent assisted with implementation, fictional fixtures, automated
+tests, documentation and build tooling. The candidate personally reviewed the
+codebase and tests and confirmed that the implementation was working. Agent-run
+setup and automated checks are separate from that personal review.
+The six-hour schedule is a work budget; actual focused elapsed time was not
+independently tracked.

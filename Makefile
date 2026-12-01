@@ -2,23 +2,19 @@
 
 PYTHON ?= python3
 RUN_PYTHON ?= .venv/bin/python
-PDF_PYTHON ?= $(RUN_PYTHON)
-PDF_OUTPUT ?= dist/pdf/jenosize-candidate-submission.pdf
-PDFTOPPM ?= pdftoppm
-ZIP_OUTPUT ?= dist/jenosize-submission.zip
 DOCKER ?= docker
 DOCKER_IMAGE ?= jenosize-pilot:local
 DOCKER_RUN_FLAGS := --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges --tmpfs /tmp:rw,nosuid,nodev,noexec,size=16m
 TICKET ?= examples/tickets/delivery.json
 KB ?= examples/knowledge_base.json
 
-.PHONY: help checklist check-docs setup run demo test setup-pdf pdf render-pdf verify package check-package docker-build docker-demo docker-test
+.PHONY: help checklist check-docs setup run demo test verify docker-build docker-demo docker-test
 
 help: ## Show available commands
 	@printf '%s\n' 'Available commands:' '  make help        Show this help' '  make check-docs  Verify documentation links' '  make setup       Create .venv and install the local package' '  make run         Draft or route TICKET (default: delivery fixture)' '  make demo        Run all three fictional examples' '  make test        Run the two automated evidence-routing checks'
 	@printf '%s\n' '  make checklist   Print reusable release/handover checklist'
 	@printf '%s\n' '  make docker-build Build optional local CLI/test image' '  make docker-demo  Build and run all three examples in containers' '  make docker-test  Build and run automated checks in a container' 'Docker options: DOCKER=docker DOCKER_IMAGE=jenosize-pilot:local'
-	@printf '%s\n' '  make setup-pdf    Install optional PDF dependencies (after setup)' '  make pdf          Build the eight-page submission' '  make render-pdf   Render PDF pages to build/pdf-preview/ (requires Poppler)' '  make verify       Run tests, documentation checks and PDF inspection' '  make package      Verify and create ZIP + integrity manifest/checksum' '  make check-package Check archive integrity against current workspace' '' 'Options: PYTHON=python3 RUN_PYTHON=.venv/bin/python TICKET=path KB=path' 'PDF options: PDF_PYTHON=interpreter PDF_OUTPUT=path PDFTOPPM=path' 'ZIP option: ZIP_OUTPUT=path (packages the canonical PDF under dist/pdf/)'
+	@printf '%s\n' '  make verify      Run tests and documentation checks' '' 'Options: PYTHON=python3 RUN_PYTHON=.venv/bin/python TICKET=path KB=path'
 
 setup: ## Create a virtual environment and install this package in editable mode
 	@"$(PYTHON)" -c 'import sys; sys.exit("Python 3.10+ is required") if sys.version_info < (3, 10) else None'
@@ -48,24 +44,7 @@ docker-demo: docker-build ## Run both policy examples and manual fallback
 docker-test: docker-build ## Run existing CLI-level checks in the same image
 	@"$(DOCKER)" run $(DOCKER_RUN_FLAGS) "$(DOCKER_IMAGE)" python -m unittest discover -s tests -p 'test_*.py' -v
 
-setup-pdf: ## Install local package with optional pinned authoring dependencies
-	@"$(PDF_PYTHON)" -m pip install -e '.[pdf]'
-
-pdf: ## Build the eight-page PDF and enforce page count/flow
-	@"$(PDF_PYTHON)" scripts/build_pdf.py --output "$(PDF_OUTPUT)"
-
-render-pdf: ## Render the current PDF for manual visual review
-	@mkdir -p build/pdf-preview
-	@"$(PDFTOPPM)" -scale-to 1600 -png "$(PDF_OUTPUT)" build/pdf-preview/submission
-
-verify: check-docs test ## Automated checks; does not replace visual/personal review
-	@"$(PDF_PYTHON)" scripts/delivery.py verify --pdf "$(PDF_OUTPUT)"
-
-package: verify ## Package only explicit deliverables and verify every member
-	@"$(PDF_PYTHON)" scripts/delivery.py package --archive "$(ZIP_OUTPUT)"
-
-check-package: ## Verify archive integrity and current-workspace identity
-	@"$(RUN_PYTHON)" scripts/delivery.py check-archive --archive "$(ZIP_OUTPUT)"
+verify: check-docs test ## Check the runnable repository
 
 checklist: ## Print the reusable release checklist
 	@cat docs/RELEASE_CHECKLIST.md

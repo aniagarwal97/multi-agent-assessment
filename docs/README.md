@@ -1,16 +1,12 @@
-# Submission documentation
+# Repository documentation
 
-- [Release and handover checklist](RELEASE_CHECKLIST.md): reusable template with
-  adoption instructions for another team. The checklist is unexecuted; it does
-  not represent production approval.
-- `submission/content.json`: editable content for the eight-page submission PDF,
-  including discovery, management decisions, operating plans and client update.
-- `submission/assets/fonts/`: embedded Inter fonts and their SIL Open Font License.
+[Release and handover checklist](RELEASE_CHECKLIST.md) is the reusable template
+required by the assignment. It includes adoption instructions for another team.
+It is unexecuted and does not represent production approval.
 
-From the repository root, run `make setup-pdf`, `make pdf`, then
-`make render-pdf` to inspect the generated pages. See the root
-[README](../README.md) for setup, CLI/test, Docker and packaging commands.
+See the root [README](../README.md) for Python setup, demo/test commands and the
+optional Docker workflow. Run `make checklist` to display the template.
 
-The assignment's planning deliverables are presented in the PDF. Internal
-project tracking, development notes and verification logs are not included in
-this codebase or the submission ZIP.
+The separate emailed PDF contains the assignment's discovery, pilot decisions,
+technical approach and management plan. Internal planning records, verification
+logs and document-authoring tools are kept outside this repository.
