@@ -76,6 +76,6 @@ fictional approvals or treat this assignment's mock checks as production approva
 - [ ] Capture one reusable improvement and explain adaptations for the next team.
 
 For this repository, start with `make setup`, `make demo`, and `make test` for
-the fictional slice. See `OPERATIONS_PLAN.md` for proposed owners and procedures.
+the fictional slice. See the submission PDF for proposed owners and procedures.
 Production integrations require their own evaluation and recovery evidence;
 the checklist is designed to make those gaps visible before release.

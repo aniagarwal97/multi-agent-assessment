@@ -67,8 +67,7 @@
           "type": "paragraph",
           "text": "Baseline supplied in the brief: 1,200 requests/week, eight business hours to first reply and 15% of replies reopened. Confirm existing review/reporting facilities, four IC engineers plus a manager, and Product/QA each at 0.5 FTE. Domain, targets, allocations and costs below are candidate assumptions."
         }
-      ],
-      "sources": "Basis: assignment pp1-2; docs/planning/PILOT_PLAN.md; docs/planning/OPERATIONS_PLAN.md"
+      ]
     },
     {
       "section": "02 / DISCOVERY & MEASUREMENT",
@@ -133,8 +132,7 @@
             "Each resolved ticket needs seven days of follow-up. Week-4 outcomes are provisional; earliest final review is a week later. Late resolutions may delay it. An unresolved-share increase >5 points versus baseline or comparison holds expansion."
           ]
         }
-      ],
-      "sources": "Details and formulas: docs/planning/PILOT_PLAN.md | Targets require day-two client agreement"
+      ]
     },
     {
       "section": "03 / INVESTMENT & DECISION",
@@ -223,8 +221,7 @@
           "type": "callout",
           "text": "Budget owner: Product; daily reconciliation: E3. Warn at projected THB 20,000. Block paid requests before accrued + committed + maximum in-flight/next-call exposure consumes the THB 25,000 ceiling less required closeout reserve. No automatic extra month or scope expansion."
         }
-      ],
-      "sources": "docs/planning/OPERATIONS_PLAN.md; docs/planning/estimates.json | Recalculate: make check-estimates"
+      ]
     },
     {
       "section": "04 / TECHNICAL SLICE",
@@ -275,8 +272,7 @@
           "type": "callout",
           "text": "This validates evidence plumbing for fixed examples. It does not establish production retrieval quality, generative factuality, language detection or adversarial robustness. A production integration must enforce review before send; the local boolean only states the contract. This CLI cannot send anything."
         }
-      ],
-      "sources": "Run: make setup; make demo | README.md; docs/evidence/PHASE_2_EVIDENCE.md"
+      ]
     },
     {
       "section": "05 / VALIDATION & READINESS",
@@ -340,8 +336,7 @@
           "type": "callout",
           "text": "Coding-agent disclosure: assistant wrote the CLI, fixtures, tests, plans and PDF build. Assistant ran the recorded checks, reproduced setup/tests in a clean copy, and reviewed all page renders. Candidate personal execution/review remains pending and is not claimed. Production controls and live outcomes remain proposals."
         }
-      ],
-      "sources": "tests/test_workflow.py; docs/evidence/PHASE_3_EVIDENCE.md; docs/planning/OPERATIONS_PLAN.md"
+      ]
     },
     {
       "section": "06 / ENGINEERING MANAGEMENT",
@@ -488,8 +483,7 @@
           "type": "paragraph",
           "text": "Before absence, E1 hands E2 known issues, versions, access and decisions; E2 rehearses fallback with E3. Architecture backup: E2; integration/disable backup: E3; telemetry backup: E2; fixtures backup: E3. Product backup: manager; QA validation backup: E3 without replacing independent QA sign-off. Client appoints policy-approval deputy. Defer architecture changes; do not rely on contacting E1."
         }
-      ],
-      "sources": "Full weekly matrix and coaching plan: docs/planning/OPERATIONS_PLAN.md | make check-estimates"
+      ]
     },
     {
       "section": "07 / CLIENT COMMUNICATION",
@@ -505,7 +499,20 @@
           "text": "Subject: Pilot scope and your auto-send request"
         },
         {
-          "type": "client_update"
+          "type": "paragraph",
+          "text": "You asked whether we can send replies automatically to reduce waiting time. I recommend keeping agent review and send in place for this four-week pilot. We are testing whether sourced drafts improve response time without increasing reopened conversations; we do not yet have mature evidence supporting automatic sending. Removing review would change the agreed control and make it harder to separate the effect of drafting from the effect of automation."
+        },
+        {
+          "type": "paragraph",
+          "text": "We will continue with delivery and returns policy questions and manual handling when evidence is missing. E2 will cover technical ownership during the senior engineer's three-day absence, with E3 as backup. We have deferred architectural changes so the team can maintain support and review coverage."
+        },
+        {
+          "type": "paragraph",
+          "text": "At the next weekly review, we will share response-time comparisons, quality findings, reopened-case maturity, and the operating-cost forecast. I propose recording auto-send as a separate future experiment. Before recommending it, we would need a representative evaluation including harmful failure cases, an agreed acceptable error level, a constrained eligibility rule, and verified send controls, monitoring, and rollback, with a separate effort/budget decision. Passing this drafting pilot would not itself authorize auto-send."
+        },
+        {
+          "type": "paragraph",
+          "text": "For now, we can use agent feedback to simplify source review within the existing scope. The final expansion recommendation will follow the seven-day outcome follow-up; if late resolutions leave evidence incomplete, we will report that and defer the decision. Please confirm at the next review whether the original response-time/quality targets still match your priority; we will document any revised scope before implementation."
         },
         {
           "type": "heading",
@@ -515,8 +522,7 @@
           "type": "paragraph",
           "text": "Preserve the agreed control and comparable measurement while acknowledging the client's speed goal. Provide deputy coverage and a concrete evidence-review point. Any later auto-send experiment needs its own acceptable error level, evaluation, access controls, owner, budget and explicit scope decision. Success with reviewed drafts is not authorization to remove review."
         }
-      ],
-      "sources": "Full draft: docs/planning/CLIENT_UPDATE.md | Decision boundary: docs/planning/PILOT_PLAN.md"
+      ]
     },
     {
       "section": "08 / HANDOVER & REUSE",
@@ -525,7 +531,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Copy docs/planning/RELEASE_CHECKLIST.md into the receiving project. Replace the fictional scope, limits and roles; assign real owner/backup and attach dated evidence before checking an item. Record release/artifact hash, app/model/config/KB versions, decision owner, support window, cost forecast, metrics, previous approved artifact and disable procedure. Do not inherit fictional approvals."
+          "text": "Copy docs/RELEASE_CHECKLIST.md into the receiving project. Replace the fictional scope, limits and roles; assign real owner/backup and attach dated evidence before checking an item. Record release/artifact hash, app/model/config/KB versions, decision owner, support window, cost forecast, metrics, previous approved artifact and disable procedure. Do not inherit fictional approvals."
         },
         {
           "type": "checklist",
@@ -551,14 +557,13 @@
         },
         {
           "type": "paragraph",
-          "text": "CLI/tests: Python 3.10+ and Make, no third-party packages or API keys. Optional PDF authoring installs pinned ReportLab/pypdf dependencies. README.md documents inputs, outputs and commands. Full plans and assistant-run evidence live under docs/."
+          "text": "CLI/tests: Python 3.10+ and Make, no third-party runtime packages or API keys. Optional PDF authoring installs pinned ReportLab/pypdf dependencies. README.md documents setup, inputs, outputs and commands; docs/RELEASE_CHECKLIST.md provides the reusable handover template."
         },
         {
           "type": "callout",
-          "text": "Delivery status: eight-page PDF + runnable local slice, with assistant-run clean-copy checks and packaged-file integrity evidence in docs/evidence/PHASE_6_EVIDENCE.md. Candidate personal verification remains pending. The six-hour schedule is a work budget; focused elapsed time was not independently tracked. All scenario data and policies are fictional."
+          "text": "Delivery status: eight-page PDF + runnable local slice. The assistant reproduced setup/tests in a clean copy and verified the packaged files. Candidate personal verification remains pending. The six-hour schedule is a work budget; focused elapsed time was not independently tracked. All scenario data and policies are fictional."
         }
-      ],
-      "sources": "Reusable artifact: docs/planning/RELEASE_CHECKLIST.md | Tracking: docs/planning/PROJECT_RECORD.md; README.md"
+      ]
     }
   ]
 }

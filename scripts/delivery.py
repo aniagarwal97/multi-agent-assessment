@@ -22,15 +22,15 @@ def digest(data):
 
 def payload_paths():
     paths = [ROOT / name for name in (
-        "Makefile", "README.md", "docs/planning/PROJECT_RECORD.md", "pyproject.toml",
+        "Makefile", "README.md", "pyproject.toml",
         ".gitignore", "Dockerfile", ".dockerignore", PDF, RECEIPT,
         "docs/submission/assets/fonts/Inter-Regular.ttf", "docs/submission/assets/fonts/Inter-SemiBold.ttf",
         "docs/submission/assets/fonts/OFL-Inter.txt",
+        "docs/README.md", "docs/RELEASE_CHECKLIST.md", "docs/submission/content.json",
     )]
     for folder, patterns in (
         ("src/pilot", ("*.py",)), ("tests", ("*.py",)),
         ("scripts", ("*.py",)), ("examples", ("*.json",)),
-        ("docs", ("*.md", "*.json")),
     ):
         for pattern in patterns:
             paths.extend((ROOT / folder).rglob(pattern))
@@ -52,7 +52,7 @@ def verify_pdf(path):
     receipt = json.loads(path.with_suffix(".build.json").read_text())
     if digest(path.read_bytes()) != receipt["pdf_sha256"]:
         raise ValueError("PDF differs from its build receipt. Rebuild and visually review.")
-    required_sources = {"docs/submission/content.json", "docs/planning/CLIENT_UPDATE.md", "scripts/build_pdf.py",
+    required_sources = {"docs/submission/content.json", "scripts/build_pdf.py",
                         "docs/submission/assets/fonts/Inter-Regular.ttf", "docs/submission/assets/fonts/Inter-SemiBold.ttf"}
     if set(receipt["sources"]) != required_sources:
         raise ValueError("Unexpected PDF build source list.")
@@ -75,17 +75,7 @@ def verify_pdf(path):
     print("Visual review and candidate personal verification are separate from automated checks.")
 
 
-def verify_coverage():
-    coverage = json.loads((ROOT / "docs/evidence/REQUIREMENT_COVERAGE.json").read_text())["requirements"]
-    if set(coverage) != {f"R{i:02}" for i in range(1, 17)}:
-        raise ValueError("Expected coverage entries R01-R16.")
-    for requirement, evidence in coverage.items():
-        if not evidence["pages"] or any(type(p) is not int or not 1 <= p <= 8 for p in evidence["pages"]):
-            raise ValueError(f"Invalid PDF page mapping: {requirement}")
-        for name in evidence["files"]:
-            path = ROOT / name
-            if ROOT not in path.resolve().parents or not path.is_file():
-                raise ValueError(f"Missing/invalid evidence artifact: {requirement}: {name}")
+def verify_fixtures():
     kb = json.loads((ROOT / "examples/knowledge_base.json").read_text())
     if kb.get("fictional") is not True:
         raise ValueError("Knowledge-base fixture must be labeled fictional.")
@@ -95,8 +85,7 @@ def verify_coverage():
     for path in tickets:
         if not json.loads(path.read_text())["id"].startswith("SYN-"):
             raise ValueError("Expected synthetic fixture identifiers.")
-    print("Coverage verified: R01-R16 have valid artifact/page mappings; fictional "
-          "KB label and synthetic ticket IDs present. Content provenance was reviewed separately.")
+    print("Fixtures verified: fictional KB label and synthetic ticket IDs present.")
 
 
 def check_archive(path):
@@ -160,7 +149,7 @@ def main():
     if args.command == "verify":
         payload_paths()
         verify_pdf(args.pdf)
-        verify_coverage()
+        verify_fixtures()
     elif args.command == "package":
         verify_pdf(ROOT / PDF)
         package(args.archive)

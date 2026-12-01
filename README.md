@@ -51,17 +51,16 @@ without installation: `PYTHONPATH=src python3 -m pilot --ticket examples/tickets
 │   └── pilot/                # Application package
 ├── tests/                    # CLI-level behavior checks
 ├── examples/                 # Fictional KB and runnable ticket inputs
-├── scripts/                  # PDF, estimates, documentation and ZIP tooling
+├── scripts/                  # PDF, documentation and ZIP tooling
 ├── docs/
-│   ├── planning/             # Scope, decisions, pilot/operations plans, estimates
-│   ├── submission/           # Editable PDF content and licensed font assets
-│   └── evidence/             # Verification records and requirement mapping
+│   ├── RELEASE_CHECKLIST.md  # Reusable release/handover template
+│   └── submission/           # Editable PDF content and licensed font assets
 ├── build/                    # Generated previews, reports and temporary work (ignored)
 └── dist/                     # Generated PDF, submission ZIP and checksums (ignored)
 ```
 
-See the [documentation index](docs/README.md) or
-[project record](docs/planning/PROJECT_RECORD.md) for requirements and decisions.
+See the [documentation index](docs/README.md) and
+[reusable release checklist](docs/RELEASE_CHECKLIST.md).
 
 ## Optional Docker execution
 
@@ -92,9 +91,7 @@ Override the default delivery command with `python -m pilot --ticket
 examples/tickets/returns.json` for another built-in example. Set
 `DOCKER_IMAGE=your-name:tag` consistently to change the local image name.
 `TICKET`/`KB` variables apply to native execution, not the fixed Docker demo.
-Refresh the pinned base digest deliberately when updating the runtime. Actual
-platform/results are documented in [Docker evidence](docs/evidence/DOCKER_EVIDENCE.md)
-and the latest [layout revision](docs/evidence/LAYOUT_REVISION.md).
+Refresh the pinned base digest deliberately when updating the runtime. The native and Docker commands run the same two behavior checks.
 
 ## Input, output and checks
 
@@ -136,8 +133,8 @@ with your system package manager if absent. It writes PNGs to
 `build/pdf-preview/` for manual inspection. Page count/text checks do not replace
 visual review.
 
-Edit `docs/submission/content.json`; the client-update body is imported from
-`docs/planning/CLIENT_UPDATE.md`. Inter font assets and their SIL Open Font
+Edit `docs/submission/content.json` for all eight pages, including the client
+update. Inter font assets and their SIL Open Font
 License are bundled under `docs/submission/assets/fonts/`. The theme follows
 Jenosize's midnight-blue/cyan visual direction. The date/source-reference
 footers are intentionally omitted; page numbers remain.
@@ -149,8 +146,8 @@ Outputs:
   fonts and generated PDF, with an integrity manifest.
 - `dist/jenosize-submission.zip.sha256`: ZIP checksum.
 
-`make verify` runs tests, documentation/estimate checks, PDF structure/freshness,
-requirement links and fixture-label checks. Run it after `make pdf` on a fresh
+`make verify` runs tests, documentation-link checks, PDF structure/freshness
+and fixture-label checks. Run it after `make pdf` on a fresh
 clone. `make package` runs verification and checks each ZIP member against the
 workspace. After source changes, rebuild/review the PDF if affected and repackage.
 
@@ -165,15 +162,10 @@ excludes `.venv/`, `build/`, `dist/`, Python caches, editor files and local secr
 Generated submission artifacts can be shared separately from the source checkout.
 Nothing has been pushed or published by these tools.
 
-Use `make help` for all commands. Planning shortcuts include `make plan`,
-`make pilot-plan`, `make ops-plan`, `make client-update`, `make checklist` and
-`make status`. `make check-estimates` checks fictional planning arithmetic, not
-vendor rates or client agreement. `make check-docs` checks tracking and local
-Markdown links, not semantic completeness.
-
-The [layout revision](docs/evidence/LAYOUT_REVISION.md) records current paths and
-verification. Earlier evidence files preserve phase checkpoints; source paths
-have been updated for navigation, and their old hashes are historical.
+Use `make help` for all commands, `make checklist` to display the reusable
+handover template, and `make check-docs` to verify local Markdown links.
+Planning and management content required by the assignment is contained in the
+eight-page PDF; internal project notes and verification logs are not shipped.
 
 ## Limitations and attribution
 
@@ -182,7 +174,7 @@ persistent logs; terminal output can still be redirected, so use synthetic IDs.
 This slice does not establish production retrieval/model accuracy, privacy
 compliance, adversarial robustness, review enforcement, service improvement or
 operating cost. Production controls and management activities are proposed
-plans. See the [operating plan](docs/planning/OPERATIONS_PLAN.md).
+plans described in the submission PDF.
 
 The coding assistant implemented and verified the recorded work. Candidate
 personal execution/review has not been claimed. The six-hour schedule is a work

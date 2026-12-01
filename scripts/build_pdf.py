@@ -205,10 +205,6 @@ def blocks_for(block, index):
             ("BOTTOMPADDING", (0, 0), (-1, -1), 5),
         ]))
         return [note, Spacer(1, 10)]
-    if kind == "client_update":
-        text = (ROOT / "docs/planning/CLIENT_UPDATE.md").read_text(encoding="utf-8")
-        body = text.split("**Subject: Pilot scope and your auto-send request**", 1)[1].strip()
-        return [para(re.sub(r"\s+", " ", p), dark=dark) for p in body.split("\n\n")]
     raise ValueError(f"Unknown block type: {kind}")
 
 
@@ -297,7 +293,7 @@ def main():
         text = re.sub(r"\s+", " ", page.extract_text())
         if expected["section"] not in text or re.sub(r"\s+", " ", expected["title"]) not in text:
             raise ValueError(f"Unexpected page flow on page {number}.")
-    sources = ["docs/submission/content.json", "docs/planning/CLIENT_UPDATE.md", "scripts/build_pdf.py", *FONT_SOURCES]
+    sources = ["docs/submission/content.json", "scripts/build_pdf.py", *FONT_SOURCES]
     receipt = {
         "pdf_sha256": sha256(args.output.read_bytes()).hexdigest(),
         "pages": len(reader.pages),
