@@ -1,81 +1,106 @@
-# Reusable AI drafting pilot release and handover checklist
+# Reusable launch and handover checklist
 
-Template status: unexecuted. Unchecked boxes represent required future evidence,
-not failures already observed. Another team should copy this file into its
-project, replace the fields, adapt categories/limits, assign real owners/backups,
-and attach dated evidence to each checked item. Do not inherit Mali Home's
-fictional approvals or treat this assignment's mock checks as production approval.
+This is an unused template for a future AI reply-drafting pilot. Unchecked boxes
+show work that still needs evidence; they do not mean a failure has occurred.
 
-## Release record
+To reuse it, copy the file into your project, fill in the details, adjust the
+scope and limits, and name the people responsible and their backups. Add dated
+evidence before checking each box. Mali Home is fictional: its example data and
+tests do not give another project approval to launch.
 
-| Field | Fill before use |
+## Project details
+
+| Detail | Fill in before use |
 | --- | --- |
-| Service / client / pilot cohort | ... |
-| Release ID and artifact hash | ... |
-| Application / model / configuration / KB versions | ... |
-| Scope and approved knowledge owner / deputy | ... |
-| Technical owner / backup; QA reviewer | ... |
-| Client decision owner; privacy/security contact | ... |
-| Operating window and support availability | ... |
-| Budget cap, reserved closeout cost, current forecast | ... |
-| Baseline definitions, targets, sample/maturity rules | ... |
-| Prior approved artifact / disable procedure / incident channel | ... |
-| Decision date, evidence links, approvers | ... |
+| Service, client and pilot group | ... |
+| Release ID and file fingerprint (hash) | ... |
+| Application, model, settings and policy-library versions | ... |
+| Included work, approved policy owner and backup | ... |
+| Technical owner, backup and quality assurance (QA) reviewer | ... |
+| Client decision owner and privacy/security contact | ... |
+| Operating hours and support availability | ... |
+| Spending limit, reserved closing cost and current forecast | ... |
+| Starting measurements, targets, minimum counts and follow-up period | ... |
+| Previous approved version, pause steps and incident contact channel | ... |
+| Decision date, evidence links and approvers | ... |
 
-## Before launch: technical owner gathers, QA verifies, client approves
+## Before launch
 
-- [ ] Scope/exclusions, comparison cohorts, business clock, and both success
-  criteria agreed; unknowns and baseline gaps recorded (Product + client lead).
-- [ ] Current approved evidence has owner, version, and change audit; conflicting,
-  missing, stale, and unapproved evidence routes manually (technical owner).
-- [ ] Setup instructions reproduced; artifact/config/KB hashes recorded; correct
-  source and missing-evidence checks pass (technical backup).
-- [ ] Representative production-model evaluation completed separately from mock
-  tests, with limits and harmful-case failures reviewed (QA + technical owner).
-- [ ] Human review is enforced at send; draft service has no send/refund/order
-  permission; source/version visible; no bypass path found (QA).
-- [ ] Data minimization, approved processing destination, access/secrets, retention,
-  redaction behavior, and deletion owner confirmed (client privacy owner).
-- [ ] Minimal telemetry and primary-metric events verified without raw-content
-  logging; cost estimates reconciled with actual provider quote (E3 equivalent).
-- [ ] Budget and concurrency/request limits include committed spend and closeout;
-  alerts and hard boundary demonstrated (technical owner + Product).
-- [ ] Disable/manual-fallback rehearsal passes within the agreed recovery target;
-  queued/stale drafts handled; previous approved artifacts accessible (backup + QA).
-- [ ] Agents trained; junior has buddy; senior-absence coverage/access rehearsed;
-  launch is within staffed support hours (manager).
-- [ ] Technical owner recommends, QA supplies independent evidence, service lead
-  records go/no-go. No checkbox substitutes for an actual launch decision.
+The technical owner gathers evidence, QA checks it and the client decides
+whether to launch.
 
-## During pilot: attach weekly report and incident evidence
+- [ ] Agree what is included and excluded, which groups will be compared, how
+  business hours are counted and both success criteria. Record unknowns and
+  missing starting measurements (Product + client lead).
+- [ ] Give approved policies an owner and version, and record changes. Missing,
+  outdated, conflicting or unapproved policies lead to manual handling
+  (technical owner).
+- [ ] Have the technical backup follow the setup instructions, record code,
+  settings and policy-file hashes, and check both a correct source match and
+  missing-source handling.
+- [ ] Test the real production model separately from the example. Use realistic
+  cases, review harmful failures and state the limits of the results
+  (QA + technical owner).
+- [ ] Require human review before sending. The drafting service cannot send
+  replies, issue refunds or change orders. Show the source and version, and
+  check that review cannot be bypassed (QA).
+- [ ] Confirm what data is needed, where it may be processed, who has access,
+  how secrets and sensitive text are protected, how long data is kept and who
+  deletes it (client privacy owner).
+- [ ] Check that monitoring captures the measurements needed without saving raw
+  ticket content. Compare estimated costs with an actual provider quote
+  (operations owner, equivalent to E3 in the PDF).
+- [ ] Demonstrate alerts and spending limits. Include costs already committed,
+  the cost of closing the pilot, and limits on simultaneous requests and total
+  requests (technical owner + Product).
+- [ ] Rehearse pausing drafts and returning to manual service within the agreed
+  recovery time. Handle queued or outdated drafts and keep the previous approved
+  version available (technical backup + QA).
+- [ ] Train service staff, give the junior engineer a buddy, and rehearse coverage
+  and access during the senior engineer's absence. Launch during staffed support
+  hours (manager).
+- [ ] Have the technical owner recommend a decision, QA provide an independent
+  check and the service lead record whether to launch. Completing this checklist
+  does not replace that decision.
 
-- [ ] Inspect review coverage, reported errors, fallback/error rates, measurement
-  completeness, and budget forecast daily (operations owner).
-- [ ] QA samples at the agreed rate, including all reported harmful cases; reviews
-  happen in the approved ticket system, not raw-content telemetry.
-- [ ] Report primary metrics with counts, uncertainty, unresolved ages, maturity,
-  and cohort imbalance; separate estimated and incurred costs (Product).
-- [ ] Record scope changes and client decisions; auto-send remains excluded unless
-  separately evaluated and approved. Maintain owner/backup and coaching checks.
-- [ ] On pause trigger: disable drafting/calls, preserve normal manual service,
-  invalidate queued suggestions, verify fallback, and notify client owner.
-- [ ] Before restart: cause fixed, regression and recovery evidence attached,
-  QA review complete, and service lead agrees staged restart.
+## During the pilot
 
-## Closeout and reuse
+Attach weekly reports and records of any incidents.
 
-- [ ] End enrollment on schedule; keep manual service; stop unnecessary paid work.
-- [ ] Mature each reopening observation for seven days after resolution; disclose
-  unresolved/right-censored cases. Hold expansion if evidence is incomplete.
-- [ ] Record expand/hold/stop decision against agreed criteria and realistic
-  operating cost; scope/price any extension separately (client lead).
-- [ ] Handover includes run/test commands, approved versions, open defects,
-  support owners/backups, cost report, incident procedure, and known limitations.
-- [ ] Assign deletion date/owner, remove temporary access, reconcile final bills,
-  and verify deletion when due; record any time-limited incident hold.
-- [ ] Capture one reusable improvement and explain adaptations for the next team.
+- [ ] Check human-review coverage, reported errors, manual-handling and error
+  rates, missing measurements and the cost forecast daily (operations owner).
+- [ ] Have QA review the agreed sample and every reported harmful case in the
+  approved ticket system. Keep raw ticket content out of monitoring logs.
+- [ ] Report the main measures with counts, uncertainty, unresolved-ticket ages,
+  completed follow-up periods and differences between the comparison groups.
+  Show estimated and actual costs separately (Product).
+- [ ] Record scope changes and client decisions. Keep automatic sending excluded
+  unless separately tested and approved. Check backup coverage and junior coaching.
+- [ ] When a pause condition is met, stop drafts and model calls, keep manual
+  service running, cancel queued suggestions, check manual handling and notify
+  the client owner.
+- [ ] Before restarting, fix the cause, repeat relevant tests and the recovery
+  rehearsal, attach the results, complete QA review and obtain the service lead's
+  agreement to restart in stages.
 
-For this repository, start with `make setup`, `make demo`, and `make test` for
-the fictional slice. See the submission PDF for proposed owners and procedures.
-Production integrations require their own evaluation and recovery evidence;
-the checklist is designed to make those gaps visible before release.
+## Finish and hand over
+
+- [ ] Stop adding pilot tickets on schedule, keep manual service available and
+  stop unnecessary paid work.
+- [ ] Allow seven days after each ticket is resolved to check whether it reopens.
+  Report unresolved tickets and tickets whose full follow-up period is not yet
+  available. Delay expansion if evidence is incomplete.
+- [ ] Record whether to expand, hold or stop using the agreed criteria and
+  realistic running costs. Agree the scope and price of any extension separately
+  (client lead).
+- [ ] Hand over run/test commands, approved versions, known problems, support
+  owners and backups, costs, incident steps and limitations.
+- [ ] Assign the deletion date and owner, remove temporary access, settle final
+  bills and verify deletion when due. Record any temporary exception needed for
+  an incident investigation.
+- [ ] Record one improvement another team can reuse and explain what that team
+  must adapt.
+
+For this repository, use `make setup`, `make demo` and `make test` to try the
+fictional example. The separate submission PDF proposes owners and procedures.
+A live service needs its own model evaluation and recovery checks before launch.
